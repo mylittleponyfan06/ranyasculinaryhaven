@@ -117,3 +117,19 @@ footer>a,footer>a:last-child{color:#4b5638}
 @keyframes bread-rising{from{transform:scaleY(.65)}to{transform:scaleY(1.12)}}
 @keyframes oven-steam{0%,100%{opacity:.2;transform:translateY(3px)}50%{opacity:.8;transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.rising-loaf,.loaf-steam{animation:none}.media-loader{transition:none}}
+.food-shelf h2{display:grid;place-items:center;width:110px;height:55px;padding:0 12px;margin:0;background:transparent url('assets/exp.png') center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;color:#39282b;font:700 14px/1 var(--sans);letter-spacing:.3px}
+@media(max-width:600px){.food-shelf h2{width:76px;height:38px;padding-inline:8px;font-size:11px;letter-spacing:0}.food-shelf{gap:3px}}
+.experience-page{background:#f5f1e4 url('assets/catBWpattern.jpg') repeat top left;background-size:480px auto}
+.experience-page .page-intro{background:var(--cream);border-bottom:1px solid var(--line)}
+.experience-page .experience-timeline{background:var(--cream);padding:30px 26px 10px 32px;border:1px solid var(--line);border-left:3px solid var(--pandan);border-radius:3px}
+.experience-page .experience-timeline>li:before{left:-40px}
+.experience-page .experience-aside{background:#f1efd9}
+@media(max-width:600px){.experience-page .experience-timeline{padding:25px 18px 5px 25px}.experience-page .experience-timeline>li:before{left:-33px}}
+.about-page{background:#fff9e7 url('assets/catmusicpattern.jpg') repeat top center;background-size:650px auto}
+.about-page .page-about .about-copy{background:#fffbed;padding:28px;border:1px solid var(--line);border-radius:3px}
+.about-page .two-column,.about-page main>.content-section:last-child{background:#fffbedf5;border:1px solid var(--line)}
+.about-page .page-about{padding-bottom:55px}
+@media(max-width:600px){.about-page .page-about .about-copy{padding:22px}.about-page .page-about{padding-bottom:35px}}
+.contact-wallpaper{background:#f9f5ed url('assets/cattiles.jpg') repeat top left;background-size:560px 560px}
+.contact-wallpaper .contact-copy{background:#fffbed;padding:32px;border:1px solid var(--line);border-radius:3px}
+@media(max-width:600px){.contact-wallpaper .contact-copy{padding:24px}}
