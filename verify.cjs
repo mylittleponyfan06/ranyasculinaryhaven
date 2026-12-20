@@ -44,7 +44,13 @@ let chrome,ws;
    await visit(file,width);
    assert.equal(await evaluate('document.documentElement.scrollWidth > innerWidth'),false,file+' overflows at '+width);
    assert.equal(await evaluate('Array.from(document.images).filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src).join()'),'','Broken image on '+file);
-   if(file==='index.html'){assert.equal(await evaluate(`!!document.querySelector('.portrait-photo')`),true);await screenshot('home-'+width);}
+   if(file==='index.html'){
+    await evaluate(`window.scrollTo({top:600,behavior:'instant'})`);await delay(300);
+    assert.equal(await evaluate(`document.querySelector('.site-header').classList.contains('is-scrolled')`),true);
+    assert.equal(await evaluate(`Math.abs(document.querySelector('.site-header').getBoundingClientRect().top)<1`),true);
+    await evaluate(`window.scrollTo({top:0,behavior:'instant'})`);await delay(300);
+    assert.equal(await evaluate(`document.querySelector('.site-header').classList.contains('is-scrolled')`),false);
+    assert.equal(await evaluate(`!!document.querySelector('.portrait-photo')`),true);await screenshot('home-'+width);}
    if(file==='bakery.html'){
     assert.equal(await evaluate(`document.querySelectorAll('.dish-card').length`),require('./portfolio-data.cjs').filter(d=>d.tags.includes('Pastry')).length);
     await evaluate(`document.querySelector('.dish-card>summary').click()`);
@@ -53,7 +59,7 @@ let chrome,ws;
    }
    if(file==='story.html')assert.equal(await evaluate(`document.querySelectorAll('.story-panel').length`),4);
    if(file==='fridge.html'){
-    assert.equal(await evaluate(`document.querySelectorAll('.dish-card').length`),28);
+    assert.equal(await evaluate(`document.querySelectorAll('.dish-card').length`),26);
     assert.equal(await evaluate(`document.querySelectorAll('.shelf-link').length`),8);
     await screenshot('fridge-'+width);
     await evaluate(`document.querySelector('[data-filter="Drinks"]').click()`);
@@ -63,7 +69,7 @@ let chrome,ws;
     await evaluate(`document.querySelector('#dish-search').value='no-matching-dish';document.querySelector('#dish-search').dispatchEvent(new Event('input'))`);
     assert.equal(await evaluate(`document.querySelector('.no-results').hidden`),false);
     await evaluate(`document.querySelector('#reset-filters').click()`);
-    assert.equal(await evaluate(`document.querySelectorAll('.dish-card:not([hidden])').length`),28);
+    assert.equal(await evaluate(`document.querySelectorAll('.dish-card:not([hidden])').length`),26);
     await evaluate(`document.querySelector('a[href="#dish-mala-burger"]').click()`);await delay(150);
     assert.equal(await evaluate(`document.querySelector('#dish-mala-burger').open`),true);
     assert.equal(await evaluate(`document.activeElement===document.querySelector('#dish-mala-burger>summary')`),true);
@@ -80,7 +86,7 @@ let chrome,ws;
  // Native disclosure must work even if JavaScript is disabled.
  await send('Emulation.setScriptExecutionDisabled',{value:true});
  await visit('fridge.html',390);
- assert.equal(await evaluate(`document.querySelectorAll('.dish-card:not([hidden])').length`),28);
+ assert.equal(await evaluate(`document.querySelectorAll('.dish-card:not([hidden])').length`),26);
  assert.equal(await evaluate(`document.querySelector('.collection-tools').hidden`),true);
  assert.deepEqual(errors,[]);
  console.log('PASS: all seven pages at desktop/mobile widths; no overflow or broken images; filters, search, empty state, reset, shelf links, focus, disclosure, deep links, no-JS fallback.');

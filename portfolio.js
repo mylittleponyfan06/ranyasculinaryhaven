@@ -1,5 +1,22 @@
 // Progressive enhancement: dishes and notes remain usable without JavaScript.
 (() => {
+  const header = document.querySelector('.site-header');
+  if (header) {
+    const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+    let scheduled = false;
+    addEventListener('scroll', () => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => { updateHeader(); scheduled = false; });
+    }, {passive:true});
+    updateHeader();
+  }
+  // With a birth year only, use the age reached this year rather than guess a birthday.
+  document.querySelectorAll('[data-birth-year]').forEach(label => {
+    const year = Number(new Intl.DateTimeFormat('en', {year:'numeric',timeZone:'Asia/Singapore'}).format(new Date()));
+    const age = year - Number(label.dataset.birthYear);
+    if (age >= 0) label.textContent = ` · Turning ${age} this year`;
+  });
   const cards = [...document.querySelectorAll('.dish-card')];
   if (!cards.length) return;
   const tools = document.querySelector('.collection-tools');
