@@ -19,7 +19,7 @@ module.exports = [
  D('chiffon', 'Chiffon cake', ['Pastry','Home Experiments'], 'First time baking.', 'An early step in my baking journey.'),
  D('opera', 'Opera cake', ['Pastry','Home Experiments'], 'Humble beginnings.', 'First attempt at home with whatever I had, while practising for a practical exam.'),
  D('fruit-cake', 'Fresh fruit cake', ['Pastry','Home Experiments'], 'Practising decoration.', 'Part of my pastry and bakes gallery.'),
- D('croissants', 'Croissants', ['Pastry','Home Experiments'], 'Lamination needs work.', 'An honest note from my pastry practice.'),
+ D('croissants', 'Croissants', ['Pastry','Home Experiments'], 'Lamination needs work.', 'An honest note from my pastry practice.', 'assets/foods/bakes/shiopan_intrays.jpg', {gallery:['assets/foods/bakes/shiopan_unbaked.jpg','assets/foods/bakes/shiopan_inbags.jpg']}),
  D('shio-pan', 'Shio pan', ['Pastry','Home Experiments'], 'Turned out perfect.', 'Part of my pastry and bakes gallery.'),
  D('canapes', 'Canapés', ['Pastry','Home Experiments'], 'Small bites from my kitchen.', 'Listed in my pastry and bakes gallery. [FILL IN: components and context]'),
  D('seabass', 'Pan-fried seabass', ['Savoury','Home Experiments'], 'Savoury and plated dish practice.', 'Pan-fried seabass with lemon beurre blanc, pommes purée and sautéed vegetables.', '', {missing:'A confirmed seabass photo. The existing ranya cod.png is labelled cod, so it is not used as seabass.'}),

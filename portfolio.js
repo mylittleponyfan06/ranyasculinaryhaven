@@ -3,6 +3,10 @@
   const cards = [...document.querySelectorAll('.dish-card')];
   if (!cards.length) return;
   const tools = document.querySelector('.collection-tools');
+  if (!tools) {
+    const openBake = () => { const card = document.getElementById(location.hash.slice(1)); if (card?.classList.contains('dish-card')) { card.open = true; requestAnimationFrame(() => { card.scrollIntoView({block:'start'}); card.querySelector('summary').focus({preventScroll:true}); }); } };
+    addEventListener('hashchange', openBake); openBake(); return;
+  }
   const input = document.querySelector('#dish-search');
   const buttons = [...document.querySelectorAll('[data-filter]')];
   let active = 'All';

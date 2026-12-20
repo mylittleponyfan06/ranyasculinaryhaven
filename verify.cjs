@@ -40,24 +40,30 @@ let chrome,ws;
  await send('Runtime.enable');
  ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text);});
  for(const width of [1100,390]){
-  for(const file of ['index.html','fridge.html','about.html','experience.html','contact.html','story.html']){
+  for(const file of ['index.html','fridge.html','about.html','experience.html','contact.html','story.html','bakery.html']){
    await visit(file,width);
    assert.equal(await evaluate('document.documentElement.scrollWidth > innerWidth'),false,file+' overflows at '+width);
    assert.equal(await evaluate('Array.from(document.images).filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src).join()'),'','Broken image on '+file);
    if(file==='index.html'){assert.equal(await evaluate(`!!document.querySelector('.portrait-photo')`),true);await screenshot('home-'+width);}
+   if(file==='bakery.html'){
+    assert.equal(await evaluate(`document.querySelectorAll('.dish-card').length`),require('./portfolio-data.cjs').filter(d=>d.tags.includes('Pastry')).length);
+    await evaluate(`document.querySelector('.dish-card>summary').click()`);
+    assert.equal(await evaluate(`document.querySelector('.dish-card').open`),true);
+    await screenshot('bakery-'+width);
+   }
    if(file==='story.html')assert.equal(await evaluate(`document.querySelectorAll('.story-panel').length`),4);
    if(file==='fridge.html'){
-    assert.equal(await evaluate(`document.querySelectorAll('.dish-card').length`),29);
+    assert.equal(await evaluate(`document.querySelectorAll('.dish-card').length`),28);
     assert.equal(await evaluate(`document.querySelectorAll('.shelf-link').length`),8);
     await screenshot('fridge-'+width);
     await evaluate(`document.querySelector('[data-filter="Drinks"]').click()`);
-    assert.equal(await evaluate(`document.querySelectorAll('.dish-card:not([hidden])').length`),3);
+    assert.equal(await evaluate(`document.querySelectorAll('.dish-card:not([hidden])').length`),2);
     await evaluate(`document.querySelector('[data-filter="All"]').click(); const s=document.querySelector('#dish-search');s.value='baymax';s.dispatchEvent(new Event('input'))`);
     assert.equal(await evaluate(`document.querySelectorAll('.dish-card:not([hidden])').length`),1);
     await evaluate(`document.querySelector('#dish-search').value='no-matching-dish';document.querySelector('#dish-search').dispatchEvent(new Event('input'))`);
     assert.equal(await evaluate(`document.querySelector('.no-results').hidden`),false);
     await evaluate(`document.querySelector('#reset-filters').click()`);
-    assert.equal(await evaluate(`document.querySelectorAll('.dish-card:not([hidden])').length`),29);
+    assert.equal(await evaluate(`document.querySelectorAll('.dish-card:not([hidden])').length`),28);
     await evaluate(`document.querySelector('a[href="#dish-mala-burger"]').click()`);await delay(150);
     assert.equal(await evaluate(`document.querySelector('#dish-mala-burger').open`),true);
     assert.equal(await evaluate(`document.activeElement===document.querySelector('#dish-mala-burger>summary')`),true);
@@ -74,9 +80,9 @@ let chrome,ws;
  // Native disclosure must work even if JavaScript is disabled.
  await send('Emulation.setScriptExecutionDisabled',{value:true});
  await visit('fridge.html',390);
- assert.equal(await evaluate(`document.querySelectorAll('.dish-card:not([hidden])').length`),29);
+ assert.equal(await evaluate(`document.querySelectorAll('.dish-card:not([hidden])').length`),28);
  assert.equal(await evaluate(`document.querySelector('.collection-tools').hidden`),true);
  assert.deepEqual(errors,[]);
- console.log('PASS: all six pages at desktop/mobile widths; no overflow or broken images; filters, search, empty state, reset, shelf links, focus, disclosure, deep links, no-JS fallback.');
+ console.log('PASS: all seven pages at desktop/mobile widths; no overflow or broken images; filters, search, empty state, reset, shelf links, focus, disclosure, deep links, no-JS fallback.');
  console.log('Screenshots: '+temp);
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>{if(ws)ws.close();if(chrome)chrome.kill();server.close();});
